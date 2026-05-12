@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Game Hub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #111827;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            font-size: 40px;
+            color: #00ffd5;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #1f2937;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            background: #00ffd5;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: white;
+        }
+
+        input {
+            padding: 10px;
+            border-radius: 10px;
+            border: none;
+            margin-top: 10px;
+        }
+
+        .choices button {
+            margin: 5px;
+        }
+
+        .tic-box {
+            width: 80px;
+            height: 80px;
+            background: white;
+            color: black;
+            font-size: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .tic-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 80px);
+            gap: 5px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🎮 Ultimate Game Hub</h1>
+
+    <div class="container">
+
+        <!-- Rock Paper Scissors -->
+        <div class="card">
+            <h2>✊ Rock Paper Scissors</h2>
+
+            <div class="choices">
+                <button onclick="playRPS('Rock')">Rock</button>
+                <button onclick="playRPS('Paper')">Paper</button>
+                <button onclick="playRPS('Scissors')">Scissors</button>
+            </div>
+
+            <p id="rpsResult"></p>
+        </div>
+
+        <!-- Number Guessing -->
+        <div class="card">
+            <h2>🔢 Number Guessing</h2>
+
+            <p>Guess a number between 1 and 10</p>
+
+            <input type="number" id="guessInput">
+            <br>
+
+            <button onclick="checkGuess()">Guess</button>
+
+            <p id="guessResult"></p>
+        </div>
+
+        <!-- Quiz Game -->
+        <div class="card">
+            <h2>🧠 Quiz Game</h2>
+
+            <p>What is the capital of India?</p>
+
+            <button onclick="quizAnswer('Delhi')">Delhi</button>
+            <button onclick="quizAnswer('Mumbai')">Mumbai</button>
+            <button onclick="quizAnswer('Lucknow')">Lucknow</button>
+
+            <p id="quizResult"></p>
+        </div>
+
+        <!-- Tic Tac Toe -->
+        <div class="card">
+            <h2>⭕ Tic Tac Toe ❌</h2>
+
+            <div class="tic-grid" id="board">
+                <div class="tic-box" onclick="move(this,0)"></div>
+                <div class="tic-box" onclick="move(this,1)"></div>
+                <div class="tic-box" onclick="move(this,2)"></div>
+                <div class="tic-box" onclick="move(this,3)"></div>
+                <div class="tic-box" onclick="move(this,4)"></div>
+                <div class="tic-box" onclick="move(this,5)"></div>
+                <div class="tic-box" onclick="move(this,6)"></div>
+                <div class="tic-box" onclick="move(this,7)"></div>
+                <div class="tic-box" onclick="move(this,8)"></div>
+            </div>
+
+            <p id="ticResult"></p>
+        </div>
+
+    </div>
+
+    <script>
+
+        // Rock Paper Scissors
+        function playRPS(user) {
+            const options = ['Rock', 'Paper', 'Scissors'];
+            const computer = options[Math.floor(Math.random() * 3)];
+
+            let result = "";
+
+            if (user === computer) {
+                result = "It's a Draw!";
+            }
+            else if (
+                (user === 'Rock' && computer === 'Scissors') ||
+                (user === 'Paper' && computer === 'Rock') ||
+                (user === 'Scissors' && computer === 'Paper')
+            ) {
+                result = "You Win!";
+            }
+            else {
+                result = "Computer Wins!";
+            }
+
+            document.getElementById("rpsResult").innerHTML =
+                `You: ${user} <br> Computer: ${computer} <br> ${result}`;
+        }
+
+        // Number Guessing
+        const secret = Math.floor(Math.random() * 10) + 1;
+
+        function checkGuess() {
+            const guess = Number(document.getElementById("guessInput").value);
+
+            if (guess === secret) {
+                document.getElementById("guessResult").innerHTML = "🎉 Correct!";
+            }
+            else {
+                document.getElementById("guessResult").innerHTML = "❌ Wrong Guess!";
+            }
+        }
+
+        // Quiz Game
+        function quizAnswer(answer) {
+            if (answer === "Delhi") {
+                document.getElementById("quizResult").innerHTML = "✅ Correct!";
+            }
+            else {
+                document.getElementById("quizResult").innerHTML = "❌ Wrong!";
+            }
+        }
+
+        // Tic Tac Toe
+        let currentPlayer = "X";
+        let board = ["", "", "", "", "", "", "", "", ""];
+
+        function move(box, index) {
+
+            if (board[index] !== "") return;
+
+            board[index] = currentPlayer;
+            box.innerHTML = currentPlayer;
+
+            if (checkWinner()) {
+                document.getElementById("ticResult").innerHTML =
+                    `🎉 Player ${currentPlayer} Wins!`;
+                return;
+            }
+
+            currentPlayer = currentPlayer === "X" ? "O" : "X";
+        }
+
+        function checkWinner() {
+
+            const wins = [
+                [0, 1, 2],
+                [3, 4, 5],
+                [6, 7, 8],
+                [0, 3, 6],
+                [1, 4, 7],
+                [2, 5, 8],
+                [0, 4, 8],
+                [2, 4, 6]
+            ];
+
+            for (let combo of wins) {
+
+                const [a, b, c] = combo;
+
+                if (
+                    board[a] &&
+                    board[a] === board[b] &&
+                    board[a] === board[c]
+                ) {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+    </script>
+
+</body>
+
+</html>
